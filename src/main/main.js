@@ -298,7 +298,10 @@ app.whenReady().then(() => {
 
   let t = null;
   const rebuild = () => { clearTimeout(t); t = setTimeout(() => { createBars(); createWallpapers(); }, 800); };
-  screen.on('display-added', rebuild); screen.on('display-removed', rebuild); screen.on('display-metrics-changed', rebuild);
+  screen.on('display-added', rebuild); screen.on('display-removed', rebuild); screen.on('display-metrics-changed', (_e, _d, changed) => {
+    // workArea ändert sich durch unsere eigene AppBar -> ignorieren, sonst Endlosschleife
+    if ((changed || []).some(c => c !== 'workArea')) rebuild();
+  });
   powerMonitor.on('resume', rebuild);
 
   const cfg = store.getConfig();
