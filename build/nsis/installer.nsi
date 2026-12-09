@@ -11,7 +11,7 @@ Unicode true
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\BetterWindows"
 
 Name "${APPNAME}"
-OutFile "..\dist\BetterWindows-Setup-${VERSION}.exe"
+OutFile "..\..\dist\BetterWindows-Setup-${VERSION}.exe"
 InstallDir "$LOCALAPPDATA\Programs\Better Windows"
 InstallDirRegKey HKCU "Software\BetterWindows" "InstallDir"
 RequestExecutionLevel user
@@ -24,10 +24,10 @@ VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "CompanyName" "MoinMeister3751"
 VIAddVersionKey "LegalCopyright" "MIT License"
 
-!define MUI_ICON "icon.ico"
-!define MUI_UNICON "icon.ico"
-!define MUI_WELCOMEFINISHPAGE_BITMAP "installerSidebar.bmp"
-!define MUI_UNWELCOMEFINISHPAGE_BITMAP "installerSidebar.bmp"
+!define MUI_ICON "..\icon.ico"
+!define MUI_UNICON "..\icon.ico"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "..\installerSidebar.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "..\installerSidebar.bmp"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Willkommen bei Better Windows"
 !define MUI_WELCOMEPAGE_TEXT "Statusleiste, System-Mods und Live-Wallpaper in einer App.$\r$\n$\r$\nDer Installer richtet Better Windows für deinen Benutzer ein – Adminrechte sind nicht nötig.$\r$\n$\r$\nKlicke auf Weiter, um fortzufahren."
@@ -35,7 +35,7 @@ VIAddVersionKey "LegalCopyright" "MIT License"
 !define MUI_FINISHPAGE_RUN_TEXT "Better Windows jetzt starten"
 
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "..\LICENSE"
+!insertmacro MUI_PAGE_LICENSE "..\..\LICENSE"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_INSTFILES
@@ -52,8 +52,8 @@ FunctionEnd
 Section "Better Windows (erforderlich)" SecMain
   SectionIn RO
   SetOutPath "$INSTDIR"
-  File /r "..\dist\win-unpacked\*.*"
-  File "icon.ico"
+  File /r "..\..\dist\win-unpacked\*.*"
+  File "..\icon.ico"
   WriteRegStr HKCU "Software\BetterWindows" "InstallDir" "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateDirectory "$SMPROGRAMS\Better Windows"
