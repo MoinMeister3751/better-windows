@@ -53,6 +53,8 @@ function createBars() {
   if (!cfg.bar.enabled) return;
   const barCfg = store.getJsonItem('bars', cfg.bar.active) || store.listJsonItems('bars')[0];
   if (!barCfg) return;
+  try { win32.removeStaleAppBars(cfg.bar.lastHwnds); } catch (e) { console.error(e); }
+  const hwnds = [];
   const displays = cfg.bar.monitors === 'all' ? screen.getAllDisplays() : [screen.getPrimaryDisplay()];
   for (const display of displays) {
     const total = Math.round((barCfg.height || 36) + 2 * ((barCfg.floating && barCfg.margin && barCfg.margin.y) || 0));
@@ -66,12 +68,17 @@ function createBars() {
     win.setAlwaysOnTop(true, 'pop-up-menu');
     bars.set(win.webContents.id, { win, display, config: barCfg });
     win.loadFile(path.join(RENDERER, 'bar', 'bar.html'));
-    win.once('ready-to-show', () => {
-      win.showInactive();
-      if (process.platform === 'win32' && cfg.bar.reserveSpace) {
-        try { win32.appBar(win, barCfg.position === 'bottom' ? 'bottom' : 'top', physRect(rect)); win.setBounds(rect); } catch (e) { console.error('AppBar', e); }
-      }
-    });
+    const ABM_CALLBACK = 0x8001; // WM_APP + 1
+    const reserve = () => {
+      if (process.platform !== 'win32' || !cfg.bar.reserveSpace || win.isDestroyed()) return;
+      try { win32.appBar(win, barCfg.position === 'bottom' ? 'bottom' : 'top', physRect(rect), ABM_CALLBACK); } catch (e) { console.error('AppBar', e); }
+    };
+    win.once('ready-to-show', () => { win.showInactive(); reserve(); });
+    if (process.platform === 'win32') {
+      hwnds.push(win32.hwndOf(win));
+      // ABN_POSCHANGED (1): Windows bittet, die Position neu zu setzen
+      win.hookWindowMessage(ABM_CALLBACK, (wParam) => { try { if (wParam.readUInt32LE(0) === 1) reserve(); } catch {} });
+    }
     if (process.platform === 'win32') {
       try {
         if (!taskbarCreatedMsg) taskbarCreatedMsg = win32.registerMessage('TaskbarCreated');
@@ -80,9 +87,15 @@ function createBars() {
       } catch {}
     }
   }
+  rememberBarHwnds();
 }
 
 function pushBarUpdate() { createBars(); }
+function rememberBarHwnds() {
+  if (process.platform !== 'win32') return;
+  const list = [...bars.values()].map(b => { try { return win32.hwndOf(b.win); } catch { return 0; } }).filter(Boolean);
+  store.setConfig({ bar: { lastHwnds: list } });
+}
 
 // ------------------------------------------------------------ Wallpaper
 function destroyWallpapers() {

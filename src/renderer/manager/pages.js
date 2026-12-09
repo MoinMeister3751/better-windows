@@ -78,7 +78,18 @@
             h('select', { style: { width: '170px' }, onChange: (e) => bw.config.set({ bar: { monitors: e.target.value } }) },
               h('option', { value: 'primary', selected: cfg.bar.monitors === 'primary' }, 'Nur Hauptmonitor'),
               h('option', { value: 'all', selected: cfg.bar.monitors === 'all' }, 'Alle Monitore'))),
-          h('label', { class: 'row' }, toggle(cfg.bar.reserveSpace, (v) => bw.config.set({ bar: { reserveSpace: v } })), h('span', { class: 'muted' }, 'Platz reservieren (Fenster überdecken die Leiste nicht)')))),
+          h('label', { class: 'row' }, toggle(cfg.bar.reserveSpace, (v) => bw.config.set({ bar: { reserveSpace: v } })), h('span', { class: 'muted' }, 'Platz reservieren (maximierte Fenster überdecken die Leiste nicht)'))),
+        (() => {
+          const holder = h('label', { class: 'row', style: { marginTop: '14px' } }, h('span', { class: 'muted' }, 'Windows-Taskleiste wird geprüft …'));
+          bw.mods.checkAll().then(st => {
+            holder.innerHTML = '';
+            holder.append(toggle(!!st['preset:auto-hide-taskbar'], async (v, input) => {
+              input.disabled = true; const r = await bw.mods.set('preset:auto-hide-taskbar', v); input.disabled = false;
+              toast(r.code === 0 ? (v ? 'Windows-Taskleiste wird automatisch ausgeblendet' : 'Windows-Taskleiste wieder sichtbar') : 'Fehler: ' + (r.stderr || ''), r.code === 0 ? 'ok' : 'error');
+            }), h('span', { class: 'muted' }, 'Windows-Taskleiste automatisch ausblenden (erscheint, wenn die Maus an den unteren Rand fährt)'));
+          });
+          return holder;
+        })()),
       h('div', { class: 'grid grid-wide' }, list.map(b => h('div', { class: 'card' + (b.id === cfg.bar.active ? ' active' : '') },
         barPreview(b, customWidgets),
         h('div', { class: 'row' },

@@ -1,7 +1,7 @@
 {
   "name": "better-windows",
   "productName": "Better Windows",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Statusleiste, System-Mods und Live-Wallpaper in einer App",
   "main": "src/main/main.js",
   "author": "MoinMeister3751",

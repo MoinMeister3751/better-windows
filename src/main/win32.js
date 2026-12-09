@@ -24,6 +24,8 @@ function load() {
     EnumWindows: user32.func('bool __stdcall EnumWindows(BW_EnumProc *cb, intptr_t lParam)'),
     SetParent: user32.func('intptr_t __stdcall SetParent(intptr_t child, intptr_t parent)'),
     SetWindowPos: user32.func('bool __stdcall SetWindowPos(intptr_t hwnd, intptr_t after, int x, int y, int cx, int cy, uint32 flags)'),
+    SetLayeredWindowAttributes: user32.func('bool __stdcall SetLayeredWindowAttributes(intptr_t hwnd, uint32 key, uint8_t alpha, uint32 flags)'),
+    IsWindow: user32.func('bool __stdcall IsWindow(intptr_t hwnd)'),
     ShowWindow: user32.func('bool __stdcall ShowWindow(intptr_t hwnd, int cmd)'),
     GetWindowLongPtrW: user32.func('intptr_t __stdcall GetWindowLongPtrW(intptr_t hwnd, int idx)'),
     SetWindowLongPtrW: user32.func('intptr_t __stdcall SetWindowLongPtrW(intptr_t hwnd, int idx, intptr_t val)'),
@@ -75,6 +77,7 @@ function findWallpaperHost() {
   return { mode: 'progman-fallback', parent: progman, defView: a.FindWindowExW(progman, 0, 'SHELLDLL_DefView', null) };
 }
 
+const GWL_EXSTYLE = -20, WS_EX_LAYERED = 0x80000, LWA_ALPHA = 0x2;
 const GWL_STYLE = -16, WS_CHILD = 0x40000000, WS_POPUP = 0x80000000, WS_CAPTION = 0x00C00000, WS_THICKFRAME = 0x00040000, WS_VISIBLE = 0x10000000;
 const SWP_NOACTIVATE = 0x10, SWP_SHOWWINDOW = 0x40, SWP_NOZORDER = 0x4;
 
@@ -82,6 +85,12 @@ function attachToDesktop(win, physRect) {
   const a = load(); if (!a) return false;
   const host = findWallpaperHost(); if (!host) return false;
   const h = hwndOf(win);
+  if (host.mode !== 'classic') {
+    // Win11 24H2+: Kinder von Progman werden nur gezeichnet, wenn sie "layered" sind
+    const ex = Number(a.GetWindowLongPtrW(h, GWL_EXSTYLE));
+    a.SetWindowLongPtrW(h, GWL_EXSTYLE, (ex | WS_EX_LAYERED) >>> 0);
+    a.SetLayeredWindowAttributes(h, 0, 255, LWA_ALPHA);
+  }
   let style = Number(a.GetWindowLongPtrW(h, GWL_STYLE));
   style = (style & ~WS_POPUP & ~WS_CAPTION & ~WS_THICKFRAME) | WS_CHILD | WS_VISIBLE;
   a.SetWindowLongPtrW(h, GWL_STYLE, style >>> 0);
@@ -143,7 +152,19 @@ function appBar(win, edge /* 'top'|'bottom' */, physRect, callbackMsg) {
   a.SHAppBarMessage(ABM_QUERYPOS, data);
   if (edge === 'bottom') data.rc.top = data.rc.bottom - physRect.height; else data.rc.bottom = data.rc.top + physRect.height;
   a.SHAppBarMessage(ABM_SETPOS, data);
-  return data.rc;
+  // Fenster genau auf den von Windows zugeteilten Bereich setzen (physische Pixel)
+  const rc = data.rc;
+  a.SetWindowPos(hwndOf(win), -1 /* HWND_TOPMOST */, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, 0x10 /* NOACTIVATE */);
+  return rc;
+}
+// AppBar-Einträge alter (abgestürzter) Instanzen entfernen
+function removeStaleAppBars(hwnds) {
+  const a = load(); if (!a) return;
+  for (const hw of hwnds || []) {
+    if (!hw || a.IsWindow(hw)) continue;
+    const data = { cbSize: a.koffi.sizeof(a.APPBARDATA), hWnd: hw, uCallbackMessage: 0, uEdge: 0, rc: { left: 0, top: 0, right: 0, bottom: 0 }, lParam: 0 };
+    a.SHAppBarMessage(ABM_REMOVE, data);
+  }
 }
 function removeAppBar(win) {
   const a = load(); if (!a || win.isDestroyed()) return;
@@ -152,4 +173,4 @@ function removeAppBar(win) {
 }
 function registerMessage(name) { const a = load(); return a ? a.RegisterWindowMessageW(name) : 0; }
 
-module.exports = { IS_WIN, load, hwndOf, findWallpaperHost, attachToDesktop, showHwnd, refreshSystemWallpaper, activeWindowInfo, pressWinKey, appBar, removeAppBar, registerMessage };
+module.exports = { IS_WIN, load, hwndOf, findWallpaperHost, attachToDesktop, showHwnd, refreshSystemWallpaper, activeWindowInfo, pressWinKey, appBar, removeAppBar, removeStaleAppBars, registerMessage };
