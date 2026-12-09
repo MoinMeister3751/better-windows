@@ -19,7 +19,14 @@ vereint, mit fertigen Vorlagen und einem Editor (Code + Drag & Drop). Design = F
 bg #0d0d14, surface #11111a, primary #4f8cff, accent #a855f7, text #e8e6f0, muted #9896aa,
 border #32324a, Verlauf 135deg #4f8cff → #a855f7. Schriften: Exo 2 (Display), Inter (Text).
 
-## Offen / Ideen für v0.2
+## Releases & Updates
+- Repo MoinMeister3751/better-windows ist öffentlich (für den Auto-Updater).
+- Release bauen: Version in package.json erhöhen, .github/release-notes.md anpassen, Workflow „Build Windows Installer“
+  per workflow_dispatch mit tag=vX.Y.Z starten (oder Tag pushen). CI lädt exe + latest.yml + blockmap hoch.
+- electron-updater prüft alle 15 min, lädt automatisch, Hinweis in Leiste/Hauptfenster + Windows-Benachrichtigung.
+- Eigenes NSIS-Skript liegt in build/nsis/ (nur für Linux-Builds); CI nutzt electron-builder nsis.
+
+## Offen / Ideen
 - Medien-Widget (Now Playing), Lautstärke, virtuelle Desktops
 - Wallpaper pro Monitor, Maus-Interaktion, Audio-Visualizer
 - Auto-Update, Code-Signatur

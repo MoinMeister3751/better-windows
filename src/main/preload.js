@@ -28,5 +28,6 @@ contextBridge.exposeInMainWorld('bw', {
     open: (target) => invoke('sys:open', target), startMenu: () => invoke('sys:start-menu'), power: (a) => invoke('sys:power', a),
     openManager: (page) => invoke('app:open-manager', page)
   },
-  app: { version: () => invoke('app:version'), quit: () => invoke('app:quit') }
+  app: { version: () => invoke('app:version'), quit: () => invoke('app:quit') },
+  update: { get: () => invoke('update:get'), check: () => invoke('update:check'), install: () => invoke('update:install'), onState: (cb) => on('update:state', cb) }
 });

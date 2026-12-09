@@ -185,3 +185,8 @@ textarea { resize: vertical; font-family: var(--font-mono); font-size: 12.5px; }
 .layer-list .item { padding: 7px 10px; border-radius: var(--radius-md); color: var(--color-text-muted); }
 .layer-list .item:hover { background: var(--color-surface-offset); color: var(--color-text); }
 .layer-list .item.active { background: var(--gradient-glow); color: var(--color-text); }
+
+#update-banner { position: fixed; top: 52px; right: 24px; z-index: 80; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--radius-lg); background: var(--color-surface-offset); border: 1px solid rgba(79,140,255,.45); box-shadow: var(--shadow-glow); font-size: 13.5px; }
+#update-banner[hidden] { display: none; }
+#update-banner .bar { width: 120px; height: 5px; border-radius: 3px; background: var(--color-surface-dynamic); overflow: hidden; }
+#update-banner .bar i { display: block; height: 100%; background: var(--gradient-primary); }

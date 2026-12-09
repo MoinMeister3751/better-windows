@@ -7,6 +7,7 @@ const win32 = require('./win32');
 const sysinfo = require('./sysinfo');
 const mods = require('./mods');
 const ps = require('./powershell');
+const updater = require('./updater');
 
 const RENDERER = path.join(__dirname, '..', 'renderer');
 const PRELOAD = path.join(__dirname, 'preload.js');
@@ -194,6 +195,9 @@ function registerIpc() {
   handle('app:version', () => app.getVersion());
   handle('app:quit', () => { quitting = true; app.quit(); });
   handle('app:open-manager', (page) => openManager(page));
+  handle('update:get', () => updater.get());
+  handle('update:check', () => updater.check());
+  handle('update:install', () => { quitting = true; return updater.install(); });
 
   handle('config:get', () => store.getConfig());
   handle('config:set', (patch) => {
@@ -308,6 +312,10 @@ app.whenReady().then(() => {
   createBars();
   createWallpapers();
   setInterval(updatePause, 2000);
+  updater.init({
+    isManagerVisible: () => !!(manager && !manager.isDestroyed() && manager.isVisible() && manager.isFocused()),
+    openManager: (p) => openManager(p), tray: () => tray
+  });
 
   let t = null;
   const rebuild = () => { clearTimeout(t); t = setTimeout(() => { createBars(); createWallpapers(); }, 800); };

@@ -230,6 +230,20 @@
           h('label', { class: 'field field-bool' }, h('span', {}, 'Statusleiste'), toggle(cfg.bar.enabled, (v) => bw.config.set({ bar: { enabled: v } }))),
           h('label', { class: 'field field-bool' }, h('span', {}, 'Live-Wallpaper'), toggle(cfg.wallpaper.enabled, (v) => bw.config.set({ wallpaper: { enabled: v } }))),
           h('div', { class: 'row' }, h('button', { class: 'btn btn-danger', onClick: () => bw.app.quit() }, 'Better Windows beenden'))),
+        (() => {
+          const info = h('p', { class: 'muted' });
+          const btn = h('button', { class: 'btn', onClick: () => bw.update.check() }, 'Nach Updates suchen');
+          const inst = h('button', { class: 'btn btn-primary', hidden: true, onClick: () => bw.update.install() }, 'Jetzt neu starten & installieren');
+          const texts = { idle: 'Noch nicht geprüft.', dev: 'Updates gibt es nur in der installierten Version.', checking: 'Suche nach Updates …', latest: 'Du hast die neueste Version.', error: 'Update-Prüfung fehlgeschlagen.' };
+          const show = (st) => {
+            info.textContent = st.status === 'downloading' ? `Version ${st.version} wird geladen … ${st.progress || 0} %` : st.status === 'ready' ? `Version ${st.version} ist bereit zur Installation.` : (texts[st.status] || '') + (st.status === 'error' && st.error ? ' (' + st.error.slice(0, 120) + ')' : '');
+            inst.hidden = st.status !== 'ready';
+          };
+          bw.update.get().then(show); bw.update.onState(show);
+          return h('div', { class: 'card form' }, h('h3', {}, 'Updates'),
+            h('p', { class: 'faint', style: { fontSize: '12.5px', margin: 0 } }, 'Better Windows prüft alle 15 Minuten auf neue Versionen, lädt sie im Hintergrund und meldet sich mit einer Benachrichtigung.'),
+            info, h('div', { class: 'row' }, btn, inst));
+        })(),
         h('div', { class: 'card' },
           h('h3', {}, 'Über'),
           h('p', {}, h('b', { class: 'gradient-text' }, 'Better Windows'), ` v${version}`),
