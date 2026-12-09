@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video,img{width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const type = q.get('type'), src = q.get('src');
+  const el = document.createElement(type === 'video' ? 'video' : 'img');
+  el.src = src;
+  if (type === 'video') { el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true; }
+  document.body.appendChild(el);
+  function apply(p) {
+    el.style.objectFit = p.fit || 'cover';
+    if (type === 'video') { el.muted = p.muted !== false; el.playbackRate = Number(p.rate) || 1; el.play().catch(() => {}); }
+  }
+  apply((window.bwWallpaper && window.bwWallpaper.props) || {});
+  if (window.bwWallpaper) window.bwWallpaper.onProps(apply);
+</script>
+</body>
+</html>

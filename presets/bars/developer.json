@@ -1,0 +1,79 @@
+{
+  "name": "Developer",
+  "description": "Für Coder: Schnellstart, Sekunden-Uhr, Auslastung mit Balken",
+  "author": "Better Windows",
+  "position": "top",
+  "height": 34,
+  "floating": false,
+  "widgetStyle": "block",
+  "style": {
+    "background": "#11111a",
+    "foreground": "#e8e6f0",
+    "accent": "#22c55e",
+    "accent2": "#4f8cff",
+    "radius": 8,
+    "border": "#32324a",
+    "fontSize": 12,
+    "fontFamily": "'Cascadia Code', Consolas, monospace",
+    "widgetBackground": "#1a1a27"
+  },
+  "left": [
+    {
+      "type": "start"
+    },
+    {
+      "type": "launcher",
+      "options": {
+        "items": "Terminal | wt.exe\nVS Code | code\nGitHub | https://github.com/MoinMeister3751"
+      }
+    },
+    {
+      "type": "activeWindow",
+      "options": {
+        "showProcess": true
+      }
+    }
+  ],
+  "center": [
+    {
+      "type": "clock",
+      "options": {
+        "format": "HH:mm:ss"
+      }
+    }
+  ],
+  "right": [
+    {
+      "type": "script",
+      "options": {
+        "command": "(Get-Process).Count",
+        "prefix": "Prozesse: ",
+        "interval": 10
+      }
+    },
+    {
+      "type": "disk",
+      "options": {
+        "drive": "C",
+        "mode": "free",
+        "showBar": false
+      }
+    },
+    {
+      "type": "cpu",
+      "options": {
+        "showBar": true
+      }
+    },
+    {
+      "type": "memory",
+      "options": {
+        "showBar": true
+      }
+    },
+    {
+      "type": "network"
+    }
+  ],
+  "css": ""
+}

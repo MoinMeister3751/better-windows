@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-eval' 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src * data: file:; font-src 'self' file: data:; connect-src *">
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/bar.css">
+<style>html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; } #root { height: 100%; }</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../shared/widgets.js"></script>
+<script>
+  let current = null;
+  async function load() {
+    const data = await window.bw.bars.myConfig();
+    if (!data) return;
+    if (current) current.destroy();
+    current = BWWidgets.buildBar(document.getElementById('root'), data.bar, { preview: false, customWidgets: data.widgets });
+  }
+  window.bw.bars.onUpdate(load);
+  load();
+</script>
+</body>
+</html>

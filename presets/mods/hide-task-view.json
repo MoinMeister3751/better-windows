@@ -1,0 +1,11 @@
+{
+  "name": "Taskansicht-Knopf ausblenden",
+  "description": "Entfernt den Knopf für virtuelle Desktops aus der Taskleiste.",
+  "category": "Taskleiste",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "(Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name 'ShowTaskViewButton' -ErrorAction SilentlyContinue).'ShowTaskViewButton' -eq 0",
+  "apply": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'ShowTaskViewButton' -Value 0 -PropertyType DWord -Force|Out-Null",
+  "revert": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'ShowTaskViewButton' -Value 1 -PropertyType DWord -Force|Out-Null"
+}

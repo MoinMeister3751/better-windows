@@ -1,0 +1,72 @@
+{
+  "name": "MoinMeister Neon",
+  "description": "Schwebende Leiste im Website-Look mit Neon-Verlauf",
+  "author": "Better Windows",
+  "position": "top",
+  "height": 36,
+  "floating": true,
+  "margin": {
+    "x": 10,
+    "y": 6
+  },
+  "widgetStyle": "pill",
+  "style": {
+    "background": "rgba(13,13,20,0.82)",
+    "foreground": "#e8e6f0",
+    "accent": "#4f8cff",
+    "accent2": "#a855f7",
+    "radius": 14,
+    "border": "rgba(124,112,251,0.45)",
+    "fontSize": 13,
+    "widgetBackground": "rgba(79,140,255,0.08)"
+  },
+  "left": [
+    {
+      "type": "start"
+    },
+    {
+      "type": "activeWindow",
+      "options": {
+        "maxLength": 48
+      }
+    }
+  ],
+  "center": [
+    {
+      "type": "clock",
+      "options": {
+        "format": "HH:mm"
+      }
+    },
+    {
+      "type": "date",
+      "options": {
+        "format": "ddd, dd.MM."
+      }
+    }
+  ],
+  "right": [
+    {
+      "type": "weather",
+      "options": {
+        "city": "Berlin"
+      }
+    },
+    {
+      "type": "cpu"
+    },
+    {
+      "type": "memory"
+    },
+    {
+      "type": "network"
+    },
+    {
+      "type": "battery"
+    },
+    {
+      "type": "power"
+    }
+  ],
+  "css": ".bw-bar.floating{box-shadow:0 0 24px rgba(79,140,255,.18),0 0 48px rgba(168,85,247,.10)}"
+}

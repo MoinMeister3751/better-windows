@@ -1,0 +1,11 @@
+{
+  "name": "Explorer startet bei „Dieser PC“",
+  "description": "Der Explorer öffnet „Dieser PC“ statt „Start“/Schnellzugriff.",
+  "category": "Explorer",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "(Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name 'LaunchTo' -ErrorAction SilentlyContinue).'LaunchTo' -eq 1",
+  "apply": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'LaunchTo' -Value 1 -PropertyType DWord -Force|Out-Null",
+  "revert": "Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name 'LaunchTo' -ErrorAction SilentlyContinue"
+}

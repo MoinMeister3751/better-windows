@@ -1,0 +1,70 @@
+{
+  "name": "better-windows",
+  "productName": "Better Windows",
+  "version": "0.1.0",
+  "description": "Statusleiste, System-Mods und Live-Wallpaper in einer App",
+  "main": "src/main/main.js",
+  "author": "MoinMeister3751",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check.js",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:linux-cross": "electron-builder --win nsis --x64 -c.win.signAndEditExecutable=false"
+  },
+  "dependencies": {
+    "@fontsource/exo-2": "^5.2.0",
+    "@fontsource/inter": "^5.2.0",
+    "codemirror": "^5.65.21",
+    "koffi": "^2.9.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "de.moinmeister3751.betterwindows",
+    "productName": "Better Windows",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "presets/**/*",
+      "build/icon.png",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Better Windows",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "BetterWindows-Setup-${version}.exe",
+      "language": "1031",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

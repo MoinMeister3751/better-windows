@@ -1,0 +1,11 @@
+{
+  "name": "Taskleisten-Symbole nie gruppieren",
+  "description": "Zeigt Fenster einzeln mit Titel (Windows 11 23H2+).",
+  "category": "Taskleiste",
+  "author": "Better Windows",
+  "restartExplorer": true,
+  "admin": false,
+  "check": "(Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name 'TaskbarGlomLevel' -ErrorAction SilentlyContinue).'TaskbarGlomLevel' -eq 2",
+  "apply": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'TaskbarGlomLevel' -Value 2 -PropertyType DWord -Force|Out-Null",
+  "revert": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'TaskbarGlomLevel' -Value 0 -PropertyType DWord -Force|Out-Null"
+}

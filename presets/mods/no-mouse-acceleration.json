@@ -1,0 +1,11 @@
+{
+  "name": "Mausbeschleunigung aus",
+  "description": "Deaktiviert „Zeigerbeschleunigung verbessern“ – gut für Gaming. Wirkt nach Neuanmeldung.",
+  "category": "System",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "(Get-ItemProperty 'HKCU:\\Control Panel\\Mouse').MouseSpeed -eq '0'",
+  "apply": "$k='HKCU:\\Control Panel\\Mouse'; Set-ItemProperty $k MouseSpeed '0'; Set-ItemProperty $k MouseThreshold1 '0'; Set-ItemProperty $k MouseThreshold2 '0'",
+  "revert": "$k='HKCU:\\Control Panel\\Mouse'; Set-ItemProperty $k MouseSpeed '1'; Set-ItemProperty $k MouseThreshold1 '6'; Set-ItemProperty $k MouseThreshold2 '10'"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Suche in der Taskleiste ausblenden",
+  "description": "Entfernt das Suchfeld/-symbol aus der Taskleiste.",
+  "category": "Taskleiste",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "(Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search' -Name 'SearchboxTaskbarMode' -ErrorAction SilentlyContinue).'SearchboxTaskbarMode' -eq 0",
+  "apply": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'SearchboxTaskbarMode' -Value 0 -PropertyType DWord -Force|Out-Null",
+  "revert": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'SearchboxTaskbarMode' -Value 1 -PropertyType DWord -Force|Out-Null"
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Digitaler Regen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0d14}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas></canvas>
+<script>
+/* Better Windows Wallpaper – Eigenschaften kommen aus wallpaper.json und sind in der App einstellbar */
+const DEF = {"color": "#4f8cff", "head": "#e8e6f0", "fontSize": 18, "speed": 1, "chars": "01ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ3751MOIN"};
+let P = Object.assign({}, DEF, (window.bwWallpaper && window.bwWallpaper.props) || {});
+window.addEventListener('bw-props', e => { P = Object.assign({}, DEF, e.detail || {}); if (typeof onProps === 'function') onProps(); });
+const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize(){ DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); if (typeof onResize === 'function') onResize(); }
+addEventListener('resize', resize); resize();
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+let last = performance.now();
+function loop(t){ const dt = Math.min(0.05, (t - last) / 1000); last = t; frame(dt, t / 1000); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+var cols = [], acc = 0;
+function onResize(){ cols = Array.from({length: Math.ceil(W / P.fontSize)}, () => Math.random()*H/P.fontSize); ctx.fillStyle='#0d0d14'; ctx.fillRect(0,0,W,H); }
+function onProps(){ onResize(); } onResize();
+function frame(dt){
+  acc += dt*P.speed; if (acc < 0.05) return; acc = 0;
+  ctx.fillStyle = 'rgba(13,13,20,0.07)'; ctx.fillRect(0,0,W,H);
+  ctx.font = `${P.fontSize}px Consolas, monospace`;
+  const ch = [...(P.chars || '01')];
+  cols.forEach((y, i) => {
+    const c = ch[(Math.random()*ch.length)|0], x = i*P.fontSize, py = y*P.fontSize;
+    ctx.fillStyle = P.head; ctx.fillText(c, x, py);
+    ctx.fillStyle = P.color; ctx.fillText(ch[(Math.random()*ch.length)|0], x, py - P.fontSize);
+    cols[i] = (py > H && Math.random() > 0.975) ? 0 : y + 1;
+  });
+}
+</script></body></html>

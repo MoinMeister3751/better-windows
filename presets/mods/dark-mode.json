@@ -1,0 +1,11 @@
+{
+  "name": "Dunkler Modus überall",
+  "description": "Schaltet Windows und Apps auf das dunkle Design.",
+  "category": "Design",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize'; ((Get-ItemProperty $k).AppsUseLightTheme -eq 0) -and ((Get-ItemProperty $k).SystemUsesLightTheme -eq 0)",
+  "apply": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize'; New-ItemProperty $k -Name AppsUseLightTheme -Value 0 -PropertyType DWord -Force|Out-Null; New-ItemProperty $k -Name SystemUsesLightTheme -Value 0 -PropertyType DWord -Force|Out-Null",
+  "revert": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize'; New-ItemProperty $k -Name AppsUseLightTheme -Value 1 -PropertyType DWord -Force|Out-Null; New-ItemProperty $k -Name SystemUsesLightTheme -Value 1 -PropertyType DWord -Force|Out-Null"
+}

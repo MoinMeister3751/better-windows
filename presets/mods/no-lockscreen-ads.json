@@ -1,0 +1,11 @@
+{
+  "name": "Keine Tipps & Werbung",
+  "description": "Schaltet Tipps, Vorschläge und Werbung auf Sperrbildschirm und in Windows ab.",
+  "category": "System",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager'; (Get-ItemProperty $k -ErrorAction SilentlyContinue).'SubscribedContent-338387Enabled' -eq 0",
+  "apply": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager'; foreach($n in 'RotatingLockScreenOverlayEnabled','SubscribedContent-338387Enabled','SubscribedContent-338388Enabled','SubscribedContent-338389Enabled','SubscribedContent-353698Enabled','SystemPaneSuggestionsEnabled','SoftLandingEnabled'){ New-ItemProperty $k -Name $n -Value 0 -PropertyType DWord -Force|Out-Null }",
+  "revert": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager'; foreach($n in 'RotatingLockScreenOverlayEnabled','SubscribedContent-338387Enabled','SubscribedContent-338388Enabled','SubscribedContent-338389Enabled','SubscribedContent-353698Enabled','SystemPaneSuggestionsEnabled','SoftLandingEnabled'){ New-ItemProperty $k -Name $n -Value 1 -PropertyType DWord -Force|Out-Null }"
+}

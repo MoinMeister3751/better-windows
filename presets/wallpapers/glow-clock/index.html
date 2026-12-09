@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Neon-Uhr</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0d14}canvas{display:block;width:100vw;height:100vh}body{display:grid;place-items:center;font-family:'Segoe UI',sans-serif;color:#e8e6f0;background:radial-gradient(ellipse at 30% 20%,#1a2540 0%,#0d0d14 55%),#0d0d14}
+#bg{position:fixed;inset:-20%;background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c1));filter:blur(140px);opacity:.18;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wrap{position:relative;text-align:center}
+#g{font-size:3vw;letter-spacing:.3em;text-transform:uppercase;color:#9896aa}
+#t{font-size:15vw;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(79,140,255,.35));font-variant-numeric:tabular-nums}
+#d{font-size:2.2vw;color:#9896aa;margin-top:1vw}</style></head>
+<body><div id="bg"></div><div class="wrap"><div id="g"></div><div id="t"></div><div id="d"></div></div>
+<script>
+/* Better Windows Wallpaper – Eigenschaften kommen aus wallpaper.json und sind in der App einstellbar */
+const DEF = {"greeting": "Moin!", "showSeconds": false, "showDate": true, "color1": "#4f8cff", "color2": "#a855f7"};
+let P = Object.assign({}, DEF, (window.bwWallpaper && window.bwWallpaper.props) || {});
+window.addEventListener('bw-props', e => { P = Object.assign({}, DEF, e.detail || {}); if (typeof onProps === 'function') onProps(); });
+
+const T = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'], M = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const p2 = n => String(n).padStart(2,'0');
+function onProps(){ document.body.style.setProperty('--c1', P.color1); document.body.style.setProperty('--c2', P.color2); document.getElementById('g').textContent = P.greeting; tick(); }
+function tick(){ const d = new Date();
+  document.getElementById('t').textContent = p2(d.getHours()) + ':' + p2(d.getMinutes()) + (P.showSeconds ? ':' + p2(d.getSeconds()) : '');
+  document.getElementById('d').textContent = P.showDate ? `${T[d.getDay()]}, ${d.getDate()}. ${M[d.getMonth()]} ${d.getFullYear()}` : ''; }
+onProps(); setInterval(tick, 1000);
+</script></body></html>

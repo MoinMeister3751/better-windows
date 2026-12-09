@@ -1,0 +1,53 @@
+{
+  "name": "Minimal Dark",
+  "description": "Schlicht, flach, ohne Ablenkung",
+  "author": "Better Windows",
+  "position": "top",
+  "height": 30,
+  "floating": false,
+  "widgetStyle": "flat",
+  "style": {
+    "background": "#0d0d14",
+    "foreground": "#9896aa",
+    "accent": "#e8e6f0",
+    "accent2": "#9896aa",
+    "radius": 0,
+    "border": "#1a1a27",
+    "fontSize": 12
+  },
+  "left": [
+    {
+      "type": "start"
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "type": "activeWindow",
+      "options": {
+        "maxLength": 60,
+        "showProcess": true
+      }
+    }
+  ],
+  "center": [
+    {
+      "type": "clock",
+      "options": {
+        "format": "HH:mm"
+      }
+    }
+  ],
+  "right": [
+    {
+      "type": "cpu"
+    },
+    {
+      "type": "memory"
+    },
+    {
+      "type": "battery"
+    }
+  ],
+  "css": ""
+}

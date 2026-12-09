@@ -1,0 +1,11 @@
+{
+  "name": "Kompakter Explorer",
+  "description": "Weniger Abstand zwischen Einträgen im Explorer.",
+  "category": "Explorer",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "(Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name 'UseCompactMode' -ErrorAction SilentlyContinue).'UseCompactMode' -eq 1",
+  "apply": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'UseCompactMode' -Value 1 -PropertyType DWord -Force|Out-Null",
+  "revert": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'UseCompactMode' -Value 0 -PropertyType DWord -Force|Out-Null"
+}

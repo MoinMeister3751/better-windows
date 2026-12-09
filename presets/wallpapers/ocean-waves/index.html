@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Neon-Wellen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0d14}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas></canvas>
+<script>
+/* Better Windows Wallpaper – Eigenschaften kommen aus wallpaper.json und sind in der App einstellbar */
+const DEF = {"color1": "#a855f7", "color2": "#4f8cff", "layers": 5, "height": 1, "speed": 1};
+let P = Object.assign({}, DEF, (window.bwWallpaper && window.bwWallpaper.props) || {});
+window.addEventListener('bw-props', e => { P = Object.assign({}, DEF, e.detail || {}); if (typeof onProps === 'function') onProps(); });
+const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize(){ DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); if (typeof onResize === 'function') onResize(); }
+addEventListener('resize', resize); resize();
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+let last = performance.now();
+function loop(t){ const dt = Math.min(0.05, (t - last) / 1000); last = t; frame(dt, t / 1000); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+const mix = (a, b, t) => { const x = parseInt(a.slice(1),16), y = parseInt(b.slice(1),16); const c = s => Math.round(((x>>s)&255)*(1-t) + ((y>>s)&255)*t); return `rgb(${c(16)},${c(8)},${c(0)})`; };
+let T = 0;
+function frame(dt){
+  T += dt*P.speed;
+  const bg = ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0d0d14'); bg.addColorStop(1,'#11111a'); ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  const n = P.layers|0;
+  for (let l=0;l<n;l++){
+    const k = l/(n-1||1), base = H*(0.45 + 0.5*k), amp = 28*P.height*(1+k);
+    ctx.beginPath(); ctx.moveTo(0,H);
+    for (let x=0;x<=W;x+=12) ctx.lineTo(x, base + Math.sin(x*0.004*(1+l*0.2) + T*(0.6+l*0.15) + l) * amp + Math.sin(x*0.011 - T*0.8 + l*2)*amp*0.35);
+    ctx.lineTo(W,H); ctx.closePath();
+    ctx.fillStyle = mix(P.color2, P.color1, k); ctx.globalAlpha = 0.25 + 0.6*k; ctx.shadowBlur = 30; ctx.shadowColor = mix(P.color2, P.color1, k); ctx.fill();
+  }
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+}
+</script></body></html>

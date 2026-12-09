@@ -1,0 +1,40 @@
+/* Farbschema von moinmeister3751.de */
+@import url('../../../node_modules/@fontsource/inter/400.css');
+@import url('../../../node_modules/@fontsource/inter/500.css');
+@import url('../../../node_modules/@fontsource/inter/600.css');
+@import url('../../../node_modules/@fontsource/exo-2/600.css');
+@import url('../../../node_modules/@fontsource/exo-2/700.css');
+
+:root {
+  --color-bg: #0d0d14;
+  --color-surface: #11111a;
+  --color-surface-2: #15151f;
+  --color-surface-offset: #1a1a27;
+  --color-surface-offset-2: #1f1f2e;
+  --color-surface-dynamic: #252535;
+  --color-divider: #2a2a3e;
+  --color-border: #32324a;
+  --color-text: #e8e6f0;
+  --color-text-muted: #9896aa;
+  --color-text-faint: #5a5870;
+  --color-text-inverse: #0d0d14;
+  --color-primary: #4f8cff;
+  --color-primary-hover: #6ba3ff;
+  --color-primary-active: #2970ff;
+  --color-primary-highlight: #1a2540;
+  --color-accent: #a855f7;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --gradient-primary: linear-gradient(135deg, #4f8cff 0%, #a855f7 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(79,140,255,0.15) 0%, rgba(168,85,247,0.15) 100%);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 24px rgba(79,140,255,0.2), 0 0 48px rgba(168,85,247,0.1);
+  --shadow-glow-hover: 0 0 32px rgba(79,140,255,0.35), 0 0 64px rgba(168,85,247,0.2);
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-2xl: 1.5rem; --radius-full: 9999px;
+  --font-display: 'Exo 2', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'Cascadia Code', 'Consolas', monospace;
+  --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}

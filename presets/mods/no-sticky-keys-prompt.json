@@ -1,0 +1,11 @@
+{
+  "name": "Keine Einrastfunktion-Abfrage",
+  "description": "5× Shift öffnet nicht mehr den Einrastfunktion-Dialog (nervt beim Zocken).",
+  "category": "System",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "(Get-ItemProperty -Path 'HKCU:\\Control Panel\\Accessibility\\StickyKeys' -Name 'Flags' -ErrorAction SilentlyContinue).'Flags' -eq '506'",
+  "apply": "$k='HKCU:\\Control Panel\\Accessibility\\StickyKeys'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'Flags' -Value '506' -PropertyType String -Force|Out-Null",
+  "revert": "$k='HKCU:\\Control Panel\\Accessibility\\StickyKeys'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'Flags' -Value '510' -PropertyType String -Force|Out-Null"
+}

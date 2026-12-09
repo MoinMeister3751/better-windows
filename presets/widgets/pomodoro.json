@@ -1,0 +1,8 @@
+{
+  "name": "Pomodoro",
+  "description": "25-Minuten-Fokustimer, Klick startet/stoppt",
+  "author": "Better Windows",
+  "html": "<span class=\"p\" style=\"cursor:pointer\">🍅 <span class=\"t\">25:00</span></span>",
+  "css": ".p.run .t{color:#22c55e}",
+  "js": "let left = 25 * 60, running = false;\nconst p = api.$('.p'), t = api.$('.t');\nconst draw = () => t.textContent = `${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;\np.onclick = () => { running = !running; p.classList.toggle('run', running); if (left <= 0) left = 25 * 60; draw(); };\napi.every(1000, () => { if (running && left > 0) { left--; draw(); if (!left) { running = false; p.classList.remove('run'); new Notification('Pomodoro', { body: 'Zeit für eine Pause!' }); } } });"
+}

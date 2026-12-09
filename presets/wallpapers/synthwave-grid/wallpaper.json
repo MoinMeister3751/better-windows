@@ -1,0 +1,42 @@
+{
+  "name": "Retro-Horizont",
+  "description": "80s-Sonnenuntergang mit endlos fahrendem Neon-Gitter",
+  "author": "Better Windows",
+  "type": "html",
+  "entry": "index.html",
+  "properties": {
+    "gridColor": {
+      "label": "Gitterfarbe",
+      "type": "color",
+      "value": "#a855f7"
+    },
+    "sunTop": {
+      "label": "Sonne oben",
+      "type": "color",
+      "value": "#f59e0b"
+    },
+    "sunBottom": {
+      "label": "Sonne unten",
+      "type": "color",
+      "value": "#ec4899"
+    },
+    "sky": {
+      "label": "Himmel",
+      "type": "color",
+      "value": "#1a1040"
+    },
+    "speed": {
+      "label": "Tempo",
+      "type": "range",
+      "value": 1,
+      "min": 0,
+      "max": 3,
+      "step": 0.1
+    },
+    "stars": {
+      "label": "Sterne",
+      "type": "bool",
+      "value": true
+    }
+  }
+}

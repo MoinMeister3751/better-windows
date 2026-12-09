@@ -1,0 +1,50 @@
+{
+  "name": "Dock unten",
+  "description": "Schwebendes Dock am unteren Rand (Windows-Taskleiste dazu automatisch ausblenden)",
+  "author": "Better Windows",
+  "position": "bottom",
+  "height": 44,
+  "floating": true,
+  "margin": {
+    "x": 360,
+    "y": 8
+  },
+  "widgetStyle": "pill",
+  "style": {
+    "background": "rgba(21,21,31,0.88)",
+    "foreground": "#e8e6f0",
+    "accent": "#a855f7",
+    "accent2": "#4f8cff",
+    "radius": 22,
+    "border": "rgba(168,85,247,0.35)",
+    "fontSize": 13,
+    "widgetBackground": "rgba(168,85,247,0.10)"
+  },
+  "left": [
+    {
+      "type": "start"
+    },
+    {
+      "type": "launcher",
+      "options": {
+        "items": "Explorer | explorer.exe\nBrowser | https://moinmeister3751.de\nEinstellungen | ms-settings:"
+      }
+    }
+  ],
+  "center": [],
+  "right": [
+    {
+      "type": "clock",
+      "options": {
+        "format": "HH:mm"
+      }
+    },
+    {
+      "type": "battery"
+    },
+    {
+      "type": "power"
+    }
+  ],
+  "css": ""
+}

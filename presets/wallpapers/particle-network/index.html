@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Partikel-Netz</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0d14}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas></canvas>
+<script>
+/* Better Windows Wallpaper – Eigenschaften kommen aus wallpaper.json und sind in der App einstellbar */
+const DEF = {"color": "#4f8cff", "lineColor": "#a855f7", "count": 120, "distance": 140, "speed": 1};
+let P = Object.assign({}, DEF, (window.bwWallpaper && window.bwWallpaper.props) || {});
+window.addEventListener('bw-props', e => { P = Object.assign({}, DEF, e.detail || {}); if (typeof onProps === 'function') onProps(); });
+const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize(){ DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); if (typeof onResize === 'function') onResize(); }
+addEventListener('resize', resize); resize();
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+let last = performance.now();
+function loop(t){ const dt = Math.min(0.05, (t - last) / 1000); last = t; frame(dt, t / 1000); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+var pts = [];
+function onProps(){ pts = Array.from({length:P.count|0}, () => ({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*30, vy: (Math.random()-.5)*30, r: 1 + Math.random()*2 })); }
+function onResize(){ if (pts && pts.length) onProps(); }
+onProps();
+function frame(dt){
+  const bg = ctx.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#0d0d14'); bg.addColorStop(1,'#15151f');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  const D = P.distance, D2 = D*D;
+  for (const p of pts) { p.x += p.vx*dt*P.speed; p.y += p.vy*dt*P.speed; if (p.x<0||p.x>W) p.vx*=-1; if (p.y<0||p.y>H) p.vy*=-1; }
+  ctx.lineWidth = 1;
+  for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++) {
+    const a = pts[i], b = pts[j], dx = a.x-b.x, dy = a.y-b.y, d2 = dx*dx+dy*dy;
+    if (d2 < D2) { ctx.strokeStyle = hexA(P.lineColor, 0.5*(1-Math.sqrt(d2)/D)); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+  }
+  ctx.shadowBlur = 12; ctx.shadowColor = P.color; ctx.fillStyle = P.color;
+  for (const p of pts) { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill(); }
+  ctx.shadowBlur = 0;
+}
+</script></body></html>

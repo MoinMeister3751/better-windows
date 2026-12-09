@@ -1,0 +1,58 @@
+{
+  "name": "Glas-Kapseln",
+  "description": "Transparente Leiste mit einzelnen Glas-Kacheln",
+  "author": "Better Windows",
+  "position": "top",
+  "height": 40,
+  "floating": true,
+  "margin": {
+    "x": 14,
+    "y": 8
+  },
+  "widgetStyle": "block",
+  "style": {
+    "background": "rgba(17,17,26,0.25)",
+    "foreground": "#ffffff",
+    "accent": "#6ba3ff",
+    "accent2": "#c084fc",
+    "radius": 18,
+    "border": "rgba(255,255,255,0.10)",
+    "fontSize": 13,
+    "widgetBackground": "rgba(255,255,255,0.10)"
+  },
+  "left": [
+    {
+      "type": "start"
+    },
+    {
+      "type": "launcher",
+      "options": {
+        "items": "📁 | explorer.exe\n⚙️ | ms-settings:\n🌐 | https://moinmeister3751.de"
+      }
+    }
+  ],
+  "center": [
+    {
+      "type": "clock",
+      "options": {
+        "format": "dddd, dd. MMMM  ·  HH:mm",
+        "showIcon": true
+      }
+    }
+  ],
+  "right": [
+    {
+      "type": "weather",
+      "options": {
+        "city": "Berlin"
+      }
+    },
+    {
+      "type": "battery"
+    },
+    {
+      "type": "power"
+    }
+  ],
+  "css": ".bw-bar{backdrop-filter:blur(12px)}"
+}

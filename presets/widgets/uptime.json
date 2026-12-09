@@ -1,0 +1,8 @@
+{
+  "name": "Laufzeit",
+  "description": "Wie lange der PC schon läuft",
+  "author": "Better Windows",
+  "html": "⏱ <span class=\"v\">…</span>",
+  "css": "",
+  "js": "const v = api.$('.v');\napi.on('uptime', (sec) => {\n  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60);\n  v.textContent = `${h}h ${m}m`;\n});"
+}

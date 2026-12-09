@@ -1,0 +1,11 @@
+{
+  "name": "Widgets/News ausblenden",
+  "description": "Schaltet die Windows-Widgets (Wetter & News) systemweit ab. Braucht Adminrechte.",
+  "category": "Taskleiste",
+  "author": "Better Windows",
+  "restartExplorer": true,
+  "admin": true,
+  "check": "(Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh' -Name 'AllowNewsAndInterests' -ErrorAction SilentlyContinue).'AllowNewsAndInterests' -eq 0",
+  "apply": "$k='HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'AllowNewsAndInterests' -Value 0 -PropertyType DWord -Force|Out-Null",
+  "revert": "Remove-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh' -Name 'AllowNewsAndInterests' -ErrorAction SilentlyContinue"
+}

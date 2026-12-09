@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Lavalampe</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0d14}canvas{display:block;width:100vw;height:100vh}#lamp{position:fixed;inset:0;filter:blur(28px) contrast(18);background:var(--bg)}#lamp i{position:absolute;border-radius:50%}#tint{position:fixed;inset:0;mix-blend-mode:multiply;pointer-events:none}</style></head>
+<body><div id="lamp"></div><div id="tint"></div>
+<script>
+/* Better Windows Wallpaper – Eigenschaften kommen aus wallpaper.json und sind in der App einstellbar */
+const DEF = {"color1": "#a855f7", "color2": "#4f8cff", "background": "#0d0d14", "count": 9, "speed": 1};
+let P = Object.assign({}, DEF, (window.bwWallpaper && window.bwWallpaper.props) || {});
+window.addEventListener('bw-props', e => { P = Object.assign({}, DEF, e.detail || {}); if (typeof onProps === 'function') onProps(); });
+
+const lamp = document.getElementById('lamp'), tint = document.getElementById('tint'); let bl = [];
+function onProps(){
+  lamp.style.setProperty('--bg', P.background); lamp.innerHTML = '';
+  tint.style.background = `linear-gradient(160deg, ${P.color1}, ${P.color2})`;
+  bl = Array.from({length:P.count|0}, (_, i) => { const e = document.createElement('i'); lamp.appendChild(e); return { e, s: 120 + Math.random()*220, x: Math.random(), p: Math.random()*6.28, v: 0.3 + Math.random()*0.7 }; });
+}
+onProps();
+let T = 0, last = performance.now();
+(function loop(t){ T += Math.min(0.05,(t-last)/1000)*P.speed*0.25; last = t;
+  for (const b of bl) { const y = (Math.sin(T*b.v + b.p)*0.5 + 0.5); b.e.style.cssText = `width:${b.s}px;height:${b.s}px;left:${(b.x*100).toFixed(2)}%;top:calc(${(y*100).toFixed(2)}% - ${b.s/2}px);background:#fff;transform:translateX(-50%)`; }
+  requestAnimationFrame(loop); })(last);
+</script></body></html>

@@ -1,0 +1,40 @@
+{
+  "name": "Digitaler Regen",
+  "description": "Fallende Zeichenkolonnen im Neon-Blau",
+  "author": "Better Windows",
+  "type": "html",
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "label": "Farbe",
+      "type": "color",
+      "value": "#4f8cff"
+    },
+    "head": {
+      "label": "Kopf-Farbe",
+      "type": "color",
+      "value": "#e8e6f0"
+    },
+    "fontSize": {
+      "label": "Schriftgröße",
+      "type": "range",
+      "value": 18,
+      "min": 10,
+      "max": 36,
+      "step": 1
+    },
+    "speed": {
+      "label": "Tempo",
+      "type": "range",
+      "value": 1,
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1
+    },
+    "chars": {
+      "label": "Zeichen",
+      "type": "text",
+      "value": "01ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ3751MOIN"
+    }
+  }
+}

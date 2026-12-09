@@ -1,0 +1,11 @@
+{
+  "name": "Sekunden in der Taskleisten-Uhr",
+  "description": "Zeigt die Sekunden in der Uhr unten rechts.",
+  "category": "Taskleiste",
+  "author": "Better Windows",
+  "restartExplorer": true,
+  "admin": false,
+  "check": "(Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name 'ShowSecondsInSystemClock' -ErrorAction SilentlyContinue).'ShowSecondsInSystemClock' -eq 1",
+  "apply": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'ShowSecondsInSystemClock' -Value 1 -PropertyType DWord -Force|Out-Null",
+  "revert": "$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'ShowSecondsInSystemClock' -Value 0 -PropertyType DWord -Force|Out-Null"
+}

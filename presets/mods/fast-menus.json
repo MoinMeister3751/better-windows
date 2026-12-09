@@ -1,0 +1,11 @@
+{
+  "name": "Schnellere Menüs",
+  "description": "Kontextmenüs öffnen ohne Verzögerung (400 ms → 0 ms). Wirkt nach Neuanmeldung.",
+  "category": "Design",
+  "author": "Better Windows",
+  "restartExplorer": false,
+  "admin": false,
+  "check": "(Get-ItemProperty -Path 'HKCU:\\Control Panel\\Desktop' -Name 'MenuShowDelay' -ErrorAction SilentlyContinue).'MenuShowDelay' -eq '0'",
+  "apply": "$k='HKCU:\\Control Panel\\Desktop'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'MenuShowDelay' -Value '0' -PropertyType String -Force|Out-Null",
+  "revert": "$k='HKCU:\\Control Panel\\Desktop'; if(-not(Test-Path $k)){New-Item $k -Force|Out-Null}; New-ItemProperty -Path $k -Name 'MenuShowDelay' -Value '400' -PropertyType String -Force|Out-Null"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Neon-Uhr",
+  "description": "Große leuchtende Uhr mit Datum und Begrüßung",
+  "author": "Better Windows",
+  "type": "html",
+  "entry": "index.html",
+  "properties": {
+    "greeting": {
+      "label": "Begrüßung",
+      "type": "text",
+      "value": "Moin!"
+    },
+    "showSeconds": {
+      "label": "Sekunden",
+      "type": "bool",
+      "value": false
+    },
+    "showDate": {
+      "label": "Datum",
+      "type": "bool",
+      "value": true
+    },
+    "color1": {
+      "label": "Verlauf 1",
+      "type": "color",
+      "value": "#4f8cff"
+    },
+    "color2": {
+      "label": "Verlauf 2",
+      "type": "color",
+      "value": "#a855f7"
+    }
+  }
+}

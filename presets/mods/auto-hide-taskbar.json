@@ -1,0 +1,11 @@
+{
+  "name": "Taskleiste automatisch ausblenden",
+  "description": "Blendet die Windows-Taskleiste aus. Ideal zusammen mit der Better-Windows-Statusleiste.",
+  "category": "Taskleiste",
+  "author": "Better Windows",
+  "restartExplorer": true,
+  "admin": false,
+  "check": "$v=(Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3').Settings; $v[8] -eq 3",
+  "apply": "$p='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3'; $v=(Get-ItemProperty $p).Settings; $v[8]=3; Set-ItemProperty -Path $p -Name Settings -Value $v",
+  "revert": "$p='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3'; $v=(Get-ItemProperty $p).Settings; $v[8]=2; Set-ItemProperty -Path $p -Name Settings -Value $v"
+}

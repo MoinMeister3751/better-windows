@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Retro-Horizont</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d0d14}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas></canvas>
+<script>
+/* Better Windows Wallpaper – Eigenschaften kommen aus wallpaper.json und sind in der App einstellbar */
+const DEF = {"gridColor": "#a855f7", "sunTop": "#f59e0b", "sunBottom": "#ec4899", "sky": "#1a1040", "speed": 1, "stars": true};
+let P = Object.assign({}, DEF, (window.bwWallpaper && window.bwWallpaper.props) || {});
+window.addEventListener('bw-props', e => { P = Object.assign({}, DEF, e.detail || {}); if (typeof onProps === 'function') onProps(); });
+const cv = document.querySelector('canvas'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize(){ DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); if (typeof onResize === 'function') onResize(); }
+addEventListener('resize', resize); resize();
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+let last = performance.now();
+function loop(t){ const dt = Math.min(0.05, (t - last) / 1000); last = t; frame(dt, t / 1000); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+var stars = [], sun = null;
+function buildSun(){
+  const R = Math.min(W,H)*0.22, pad = 80; sun = document.createElement('canvas'); sun.width = sun.height = (R+pad)*2;
+  const c = sun.getContext('2d'), m = R+pad;
+  const sg = c.createLinearGradient(0,m-R,0,m+R); sg.addColorStop(0,P.sunTop); sg.addColorStop(1,P.sunBottom);
+  c.shadowBlur = 60; c.shadowColor = P.sunBottom; c.fillStyle = sg; c.beginPath(); c.arc(m,m,R,0,6.283); c.fill(); c.shadowBlur = 0;
+  c.globalCompositeOperation = 'destination-out'; for (let i=0;i<7;i++){ c.fillRect(0, m + R*0.1 + i*R*0.14, sun.width, 2+i*1.6); }
+}
+function onResize(){ stars = Array.from({length:160}, () => [Math.random()*W, Math.random()*H*0.55, Math.random()*1.4]); buildSun(); }
+function onProps(){ buildSun(); }
+onResize(); let off = 0;
+function frame(dt, t){
+  const hz = H*0.6; off = (off + dt*P.speed) % 1;
+  const sky = ctx.createLinearGradient(0,0,0,hz); sky.addColorStop(0,'#0d0d14'); sky.addColorStop(1,P.sky); ctx.fillStyle = sky; ctx.fillRect(0,0,W,hz);
+  if (P.stars) for (const s of stars) { ctx.fillStyle = `rgba(255,255,255,${0.3+0.5*Math.abs(Math.sin(t+s[0]))})`; ctx.fillRect(s[0],s[1],s[2],s[2]); }
+  const R = Math.min(W,H)*0.22; ctx.drawImage(sun, W/2 - sun.width/2, hz - R*0.35 - sun.height/2);
+  const gr = ctx.createLinearGradient(0,hz,0,H); gr.addColorStop(0,'#0d0d14'); gr.addColorStop(1,'#140a2a'); ctx.fillStyle = gr; ctx.fillRect(0,hz,W,H-hz);
+  const cx = W/2;
+  for (const [lw, a] of [[6, 0.18], [1.5, 1]]) {
+    ctx.strokeStyle = hexA(P.gridColor, a); ctx.lineWidth = lw; ctx.beginPath();
+    for (let i=0;i<24;i++){ const z = (i + off)/24, y = hz + (H-hz)*z*z; ctx.moveTo(0,y); ctx.lineTo(W,y); }
+    for (let i=-20;i<=20;i++){ ctx.moveTo(cx + i*W*0.01, hz); ctx.lineTo(cx + i*W*0.12, H); }
+    ctx.stroke();
+  }
+  const fade = ctx.createLinearGradient(0,hz,0,hz+(H-hz)*0.35); fade.addColorStop(0,'rgba(13,13,20,1)'); fade.addColorStop(1,'rgba(13,13,20,0)'); ctx.fillStyle = fade; ctx.fillRect(0,hz,W,(H-hz)*0.35);
+}
+</script></body></html>

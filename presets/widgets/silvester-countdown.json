@@ -1,0 +1,8 @@
+{
+  "name": "Silvester-Countdown",
+  "description": "Tage, Stunden und Minuten bis Neujahr",
+  "author": "Better Windows",
+  "html": "<span class=\"cd\">🎆 <b></b></span>",
+  "css": ".cd b{background:linear-gradient(135deg,#4f8cff,#a855f7);-webkit-background-clip:text;color:transparent}",
+  "js": "const b = api.$('b');\napi.every(1000, () => {\n  const now = new Date();\n  const ny = new Date(now.getFullYear() + 1, 0, 1);\n  let s = Math.floor((ny - now) / 1000);\n  const d = Math.floor(s / 86400); s %= 86400;\n  const h = Math.floor(s / 3600); s %= 3600;\n  const m = Math.floor(s / 60);\n  b.textContent = `${d}T ${h}h ${m}m`;\n});"
+}
